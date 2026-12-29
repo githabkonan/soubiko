@@ -1,5 +1,5 @@
 name: daily
-# 名前と価格を App Store の実データに合わせる。変わった時だけ commit する。アプリが店頭から消えていたら赤になる。
+# 名前を App Store の実データに合わせる。変わった時だけ commit する。アプリが店頭から消えていたら赤になる。
 on:
   schedule:
     - cron: '20 20 * * *'
@@ -19,6 +19,6 @@ jobs:
           git diff --quiet && exit 0
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git commit -am "App Store の名前・価格に合わせて更新"
+          git commit -am "App Store の名前に合わせて更新"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
