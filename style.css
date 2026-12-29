@@ -1,0 +1,74 @@
+:root{--shell:#454937;--ground:#1b1d17;--foam:#121312;--bone:#ece6d6;--dust:#b3ae9c;--brass:#c9a65c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--bone);font:500 16px/1.75 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-feature-settings:"palt"}
+ul{list-style:none}a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--brass);outline-offset:4px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3{font-weight:900;line-height:1.3;text-wrap:balance}
+
+/* 装備庫とケース */
+.vault{background:linear-gradient(180deg,rgba(18,19,16,.15),rgba(27,29,23,.55) 60%,var(--ground)),url(img/vault.jpg) center top/cover no-repeat;padding:max(14px,env(safe-area-inset-top)) 12px 44px}
+.case{max-width:1120px;margin:0 auto}
+.lid,.tray{background:url(img/shell.jpg) center/cover var(--shell);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.5),0 24px 50px -18px rgba(0,0,0,.85)}
+.lid{position:relative;border-radius:22px 22px 6px 6px;padding:24px 24px 26px}
+.lid::before{content:"";position:absolute;inset:9px;border-radius:14px 14px 3px 3px;box-shadow:0 0 0 1px rgba(0,0,0,.42),0 1px 0 1px rgba(255,255,255,.1);pointer-events:none}
+.stencil{font:400 19px/1.02 "Saira Stencil One","Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;color:var(--bone);opacity:.5}
+h1{font-size:clamp(31px,8.6vw,38px);letter-spacing:.01em;margin:14px 0 10px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.lead{font-size:14.5px;line-height:1.7;max-width:30em;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.hinge{display:flex;justify-content:space-between;padding:0 17%;height:12px;background:#0b0c0a}
+.hinge i{width:62px;margin:-5px 0;border-radius:3px;background:linear-gradient(#7d7f74,#3b3d35 45%,#24261f);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.tray{border-radius:6px 6px 22px 22px;padding:12px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;padding:20px 16px 14px;border-radius:4px 4px 13px 13px;background:url(img/foam.jpg) center/420px var(--foam);box-shadow:inset 0 5px 14px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.14)}
+.slot{display:block;text-align:center;-webkit-tap-highlight-color:transparent}
+.well{display:block;padding:5px;border-radius:25%;background:#040404;box-shadow:inset 0 5px 9px #000,inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.17)}
+.well img{width:100%;border-radius:22.5%;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 6px rgba(0,0,0,.9);transition:transform .18s ease-out}
+a:active .well img{transform:scale(.94)}
+.tag{display:block;margin-top:7px;font-weight:700;font-size:clamp(11.5px,3.15vw,14px);line-height:1.4;white-space:nowrap;letter-spacing:-.01em}
+
+/* 棚 */
+.shop{max-width:1120px;margin:0 auto;padding:8px 20px 56px}
+.shop section{padding-top:44px}
+h2{font-size:25px}
+.items{margin-top:14px}
+.item+.item{border-top:1px solid rgba(236,230,214,.16)}
+.item a{display:grid;grid-template-columns:92px 1fr;gap:6px 18px;padding:24px 0}
+.item .well{align-self:start;background:#0a0b09}
+.txt h3{font-size:18.5px}
+.txt p{font-size:14.5px;line-height:1.7;margin-top:5px;color:var(--dust)}
+.txt ul{margin-top:9px;font-size:14px;line-height:1.75}
+.buy{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-weight:900;font-size:22px;color:var(--brass);line-height:1}
+.get{display:inline-block;background:var(--bone);color:#1b1d17;font-weight:900;font-size:15px;line-height:1;padding:16px 22px;border-radius:7px;transition:background .15s}
+
+/* 夜の警衛 */
+.night{background:linear-gradient(180deg,var(--ground),rgba(4,5,8,0) 26%,rgba(4,5,8,.35) 48%,#040508 78%),url(shots/keiei0.jpg) 32% top/auto 420px no-repeat #040508}
+.night-in{max-width:1120px;margin:0 auto;padding:300px 20px 60px}
+.night p{margin-top:12px;font-size:15px;max-width:36em}
+.night .warn{color:var(--dust);font-size:13.5px}
+.nightbuy{display:flex;align-items:center;gap:18px;margin-top:24px}
+.nightbuy img{width:72px;border-radius:22.5%}
+.nightbuy .get{margin-left:auto}
+footer{background:#040508;border-top:1px solid rgba(236,230,214,.12);color:var(--dust);font-size:13px;line-height:1.8;padding:28px 20px max(44px,env(safe-area-inset-bottom))}
+footer p{max-width:1080px;margin:0 auto 10px}footer a{text-decoration:underline;text-underline-offset:3px}
+
+@media(hover:hover){a:hover .get{background:#fff}a:hover .well img{transform:scale(1.03)}}
+@media(min-width:820px){
+ .tag{font-size:15px}
+ .vault{padding:56px 32px 72px}
+ .case{display:grid;grid-template-columns:1fr 16px 1fr}
+ .lid{border-radius:26px 6px 6px 26px;padding:48px 46px;display:flex;flex-direction:column}
+ .lid::before{border-radius:17px 3px 3px 17px;inset:14px}
+ .stencil{font-size:34px}
+ h1{font-size:50px;margin:auto 0 16px}.lead{font-size:16px}
+ .hinge{flex-direction:column;height:auto;padding:90px 0}.hinge i{width:auto;height:84px;margin:0 -4px;background:linear-gradient(90deg,#7d7f74,#3b3d35 45%,#24261f)}
+ .tray{border-radius:6px 26px 26px 6px;padding:16px}.slots{padding:30px 34px 22px;gap:20px 30px;border-radius:4px 16px 16px 4px}
+ .shop{padding:16px 32px 90px}.shop section{padding-top:64px;display:grid;grid-template-columns:270px 1fr;gap:40px}
+ h2{font-size:28px}.shop h2{padding-top:26px}.items{margin:0}
+ .item a{grid-template-columns:112px 1fr auto;gap:28px;padding:28px 0}
+ .buy{grid-column:auto;flex-direction:column;justify-content:center;align-items:flex-end;gap:16px;margin:0}
+ .night{background:linear-gradient(180deg,var(--ground),rgba(4,5,8,0) 30%,rgba(4,5,8,.1) 60%,#040508),linear-gradient(90deg,rgba(4,5,8,0) 30%,#040508 70%),url(shots/keiei0.jpg) left center/auto 100% no-repeat #040508}
+ .night-in{padding:130px 32px 110px;display:flex;flex-direction:column;align-items:flex-start}
+ .night-in>*{margin-left:52%}.nightbuy .get{margin-left:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

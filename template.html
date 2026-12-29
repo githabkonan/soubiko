@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>チョコビ装備庫 | 自衛隊の試験対策アプリ</title>
+<meta name="description" content="自衛隊の入隊・昇任・幹部の試験対策アプリと、ミリタリー英語・中国語。タップすると App Store が開きます。">
+<meta name="theme-color" content="#1b1d17">
+<meta property="og:title" content="チョコビ装備庫">
+<meta property="og:description" content="自衛隊の試験対策アプリを、ひとつのケースに。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{BASE}}img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/rikuso.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="vault">
+ <div class="case">
+  <header class="lid">
+   <p class="stencil" lang="en">TYOKOBI<br>SAKUSAKU</p>
+   <h1>受ける試験で、<br>装備を選ぶ。</h1>
+   <p class="lead">自衛隊の試験対策とミリタリー言語。<br>タップで App Store が開きます。</p>
+  </header>
+  <div class="hinge" aria-hidden="true"><i></i><i></i></div>
+  <nav class="tray" aria-label="アプリ一覧"><ul class="slots">
+{{SLOTS}}
+  </ul></nav>
+ </div>
+</div>
+
+<div class="shop">
+<section><h2>これから入隊する人へ</h2><ul class="items">
+{{ENLIST}}
+</ul></section>
+<section><h2>曹への昇任を目指す現職へ</h2><ul class="items">
+{{NCO}}
+</ul></section>
+<section><h2>幹部を目指す人へ</h2><ul class="items">
+{{OFFICER}}
+</ul></section>
+<section><h2>現場の言葉を鍛える</h2><ul class="items">
+{{LANG}}
+</ul></section>
+</div>
+
+<section class="night">
+ <div class="night-in">
+  <h2>オマケに、夜の警衛をひとつ。</h2>
+  <p>深夜2時12分。交代の時間はとうに過ぎ、同僚は全員寝ている。営門に現れる者の身分証を確かめ、通すか、追い返すか。駐屯地の警衛所が舞台の一人称3Dホラー「KEIEI The beginning」。</p>
+  <p class="warn">流血と驚かせる表現を含みます。イヤホン推奨。</p>
+  <a class="nightbuy" href="{{KEIEI_URL}}"><img src="icons/keiei.jpg" width="180" height="180" alt="" loading="lazy"><span class="price">{{KEIEI_PRICE}}</span><span class="get">App Storeで入手</span></a>
+ </div>
+</section>
+</main>
+<footer>
+ <p>紹介しているアプリの開発元が運営しています。すべて個人開発のアプリで、防衛省・自衛隊の公式アプリではありません。試験の日程や受験資格は、必ず公式の案内で確認してください。</p>
+ <p>iPhone用アプリです。価格は変わることがあります。購入前に App Store の表示を確認してください。</p>
+ <p><a href="mailto:konakonan822@gmail.com">お問い合わせ（メール）</a></p>
+ <p>App Store は Apple Inc. のサービスマークです。</p>
+</footer>
+<script>
+/* どの媒体から来たかを App Store Connect のキャンペーン名に渡す: ?f=ig / ?f=yt / ?f=x */
+(function(){var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9]/g,'').slice(0,8);
+if(f)document.querySelectorAll('a[href*="ct=soubiko"]').forEach(function(a){a.href=a.href.replace('ct=soubiko','ct=soubiko_'+f)})})();
+</script>
+</body>
+</html>

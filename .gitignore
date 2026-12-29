@@ -1,0 +1,5 @@
+img/src/
+gen.sh
+__pycache__/
+shots/keiei[1-3].jpg
+.DS_Store
