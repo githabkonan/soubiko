@@ -15,7 +15,7 @@ for a in apps:
     r = live[a["id"]]; a["name"] = r["trackName"]; a["price"] = r["formattedPrice"]
     a["url"] = f"https://apps.apple.com/jp/app/id{a['id']}?pt=128934847&amp;ct=soubiko&amp;mt=8"
 by = {a["key"]: a for a in apps}
-slots = "\n".join(f'<li><a class="slot" href="{a["url"]}"><span class="well"><img src="icons/{a["key"]}.jpg" width="180" height="180" alt=""></span><span class="tag">{e(a["slot"])}</span><span class="sr">　{e(a["name"])}をApp Storeで開く</span></a></li>' for a in apps)
+slots = "\n".join(f'<li class="k-{a["key"]}"><a class="slot" href="{a["url"]}"><span class="well"><img src="icons/{a["key"]}.jpg" width="180" height="180" alt=""></span><span class="tag">{e(a["slot"])}</span><span class="sr">　{e(a["name"])}をApp Storeで開く</span></a></li>' for a in apps)
 def item(a):
     sp = "".join(f"<li>{e(s)}</li>" for s in a["spec"])
     return f'''<li class="item"><a href="{a["url"]}"><span class="well"><img src="icons/{a["key"]}.jpg" width="180" height="180" alt="" loading="lazy"></span>
