@@ -14,7 +14,7 @@
 <link rel="icon" href="icons/rikuso.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20270101">
 </head>
 <body>
 <main>
@@ -83,6 +83,18 @@
 </ul></section>
 </div>
 
+<section class="req" id="request">
+<h2>アプリをリクエスト</h2>
+<form action="https://docs.google.com/forms/d/e/1FAIpQLScuKYQjCgAeCd-PC_7shTxRS9iTrOtz2ph2Z1EiPUkI6GjRYQ/formResponse" method="post" data-page="ミリタリーバンク">
+<label for="want">ほしいアプリを教えてください。</label>
+<textarea id="want" name="entry.582426732" rows="4" maxlength="1000" required></textarea>
+<input type="hidden" name="entry.476704497" value="ミリタリーバンク">
+<p class="note">開発元に直接届きます。返信はできないので、名前や連絡先は書かないでください。</p>
+<button type="submit">リクエストを送る</button>
+<p class="done" role="status"></p>
+</form>
+</section>
+
 <section class="night">
  <div class="night-in">
   <h2>現職の自衛官の皆様、警衛勤務お疲れ様でした。</h2>
@@ -102,6 +114,13 @@
 /* どの媒体から来たかを App Store Connect のキャンペーン名に渡す: ?f=ig / ?f=yt / ?f=x */
 (function(){var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9]/g,'').slice(0,8);
 if(f)document.querySelectorAll('a[href*="ct=soubiko"]').forEach(function(a){a.href=a.href.replace('ct=soubiko','ct=soubiko_'+f)})})();
+/* アプリのリクエスト: Google フォーム(業務アカウント)へ送る。どのページ・どの媒体から来たかも付ける */
+(function(){var q=document.querySelector('.req form');if(!q)return;var b=q.querySelector('button'),d=q.querySelector('.done'),w=q.querySelector('textarea'),
+f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9]/g,'').slice(0,8);
+if(f)q.querySelector('[type=hidden]').value=q.dataset.page+' / '+f;
+q.addEventListener('submit',function(e){e.preventDefault();if(!w.value.trim()){d.textContent='ほしいアプリを書いてください。';w.focus();return}
+b.disabled=true;d.textContent='送っています。';
+fetch(q.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(q))}).then(function(){w.value='';d.textContent='送りました。ありがとうございます。'},function(){d.textContent='送れませんでした。電波の良い所で、もう一度お試しください。'}).then(function(){b.disabled=false})})})();
 </script>
 </body>
 </html>

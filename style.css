@@ -79,3 +79,14 @@ footer p{max-width:1080px;margin:0 auto 10px}footer a{text-decoration:underline;
  .night-in>*{margin-left:52%}.nightbuy .get{margin-left:10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* アプリをリクエスト */
+.req{max-width:1120px;margin:0 auto;padding:0 20px 64px}
+.req form{margin-top:14px;max-width:640px}
+.req label{display:block;font-size:15px}
+.req textarea{display:block;width:100%;margin-top:10px;padding:14px;font:inherit;color:var(--bone);background:#0a0b09;border:1px solid rgba(236,230,214,.4);border-radius:7px;resize:vertical}
+.req .note{margin-top:10px;font-size:13.5px;color:var(--dust)}
+.req button{margin-top:16px;border:0;cursor:pointer;background:var(--bone);color:#1b1d17;font:900 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;padding:17px 24px;border-radius:7px}
+.req button:disabled{opacity:.5}
+.req .done{margin-top:12px;min-height:1.75em;font-size:15px}
+@media(min-width:820px){.req{padding:0 32px 90px;display:grid;grid-template-columns:270px 1fr;gap:40px}.req form{margin:0}}
