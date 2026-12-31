@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SakSak apps(アプリストア)を作る。python3 build.py
+"""Saksak apps(アプリストア)を作る。python3 build.py
 名前は App Store の実データ(iTunes Lookup)から毎回取る。手で書かない。値段はページに出さない(konan 2026-12-30)。1本でも取れなければ何も書かずに止まる。"""
 import json, html, os, urllib.request
 D = os.path.dirname(os.path.abspath(__file__))
