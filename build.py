@@ -23,7 +23,7 @@ def item(a):
 <div class="buy"><span class="get">App Storeで入手</span></div></a></li>'''
 def grp(g): return "\n".join(item(a) for a in apps if a["group"] == g)
 t = open(f"{D}/template.html", encoding="utf-8").read()
-for k, v in {"SLOTS": slots, "ENLIST": grp("enlist"), "NCO": grp("nco"), "OFFICER": grp("officer"), "LANG": grp("lang"),
+for k, v in {"SLOTS": slots, "ENLIST": grp("enlist"), "NCO": grp("nco"), "OFFICER": grp("officer"), "GUARD": grp("guard"), "LANG": grp("lang"),
              "BASE": BASE, "KEIEI_URL": by["keiei"]["url"]}.items():
     t = t.replace("{{" + k + "}}", v)
 assert "{{" not in t
